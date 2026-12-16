@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact Citi Gym and see our current membership offers.">
+    <title>Citi Gym | Contact and offers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation bar -->
+    <div class="topnav">
+        <a class="logo" href="index.html">CITI<span>GYM</span></a>
+        <a href="index.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Activities.html">Activities</a>
+        <a href="Training.html">Training</a>
+        <a href="news.html">News And Events</a>
+        <a class="active" href="Contact.html">Contact And Offers</a>
+    </div>
+
+    <main id="main">
+        <section class="contact">
+            <div class="wrap">
+                <h1>Contact us and join</h1>
+                <div class="cols">
+
+                    <!-- Left: contact form -->
+                    <div>
+                        <h2>Send us a message</h2>
+                        <form id="contact-form" novalidate>
+                            <label>
+                                Full name
+                                <input type="text" name="name" required autocomplete="name">
+                            </label>
+                            <label>
+                                Email
+                                <input type="email" name="email" required autocomplete="email">
+                            </label>
+                            <label>
+                                Phone (optional)
+                                <input type="tel" name="phone" autocomplete="tel">
+                            </label>
+                            <label>
+                                I am interested in
+                                <select name="topic">
+                                    <option>Membership</option>
+                                    <option>Classes</option>
+                                    <option>Personal training</option>
+                                    <option>Fitness assessment</option>
+                                    <option>Something else</option>
+                                </select>
+                            </label>
+                            <label>
+                                Message
+                                <textarea name="message" rows="5" required></textarea>
+                            </label>
+                            <button class="btn" type="submit">Send message</button>
+                        </form>
+                        <!-- Shown after a successful submit -->
+                        <p id="form-status" class="card" role="status" hidden></p>
+                    </div>
+
+                    <!-- Right: contact details and offers -->
+                    <div>
+                        <h2>Get in touch</h2>
+                        <p style="text-align:left">
+                            <strong>Phone:</strong> <a href="tel:+441234567890">01234 567 890</a><br>
+                            <strong>Email:</strong> <a href="mailto:hello@citigym.example">hello@citigym.example</a><br>
+                            <strong>Address:</strong> 12 High Street, City Centre<br>
+                            <strong>Opening hours:</strong> Mon&ndash;Fri 06:00&ndash;22:00, Sat&ndash;Sun 08:00&ndash;20:00
+                        </p>
+
+                        <h2>Current membership offers</h2>
+                        <ul class="offers">
+                            <li><strong>Standard, &pound;30 a month:</strong> gym floor and all group classes.</li>
+                            <li><strong>Premium, &pound;45 a month:</strong> Standard plus one free assessment and a monthly coaching session.</li>
+                            <li><strong>Off-peak, &pound;22 a month:</strong> weekdays 09:00&ndash;16:00, plus weekends.</li>
+                            <li><strong>Free 7 day trial</strong> and <strong>no joining fee</strong> until 31 January 2027.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site"><div class="wrap">&copy; 2026 Citi Gym. All rights reserved.</div></footer>
+
+    <script>
+                // Contact form script
+               
+              
+                var form = document.getElementById("contact-form");
+                var status = document.getElementById("form-status");
+
+                form.addEventListener("submit", function (event) {
+                    event.preventDefault();   // stop the page reloading
+
+                    // Let the browser check the required fields and the email format
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+
+                    // Use the first name in the confirmation message
+                    var firstName = form.elements["name"].value.trim().split(" ")[0];
+                    status.textContent = "Thanks " + firstName + ", your message has been received. We will reply within one working day.";
+                    status.hidden = false;
+                    form.reset();
+                });
+    </script>
+</body>
+</html>
